@@ -5,7 +5,7 @@ class Settings(BaseSettings):
     similarity_threshold: float = 0.72
     model_config = SettingsConfigDict(env_file=".env")
     chunk_size: int = 300
-    overlap: int = 50
+    chunk_overlap: int = 50
 
 
 settings = Settings()
