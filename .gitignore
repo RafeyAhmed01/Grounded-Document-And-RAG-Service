@@ -4,3 +4,4 @@ __pycache__
 venv
 rafeyCV.pdf
 scratch.py
+qdrant_storage/
