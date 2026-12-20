@@ -14,10 +14,11 @@ def chunker(text: str, chunk_size: int, overlap: int) -> list[str]:
         pieces.append(sent)
     return pieces
 
-def chunk_pages(list_of_pages: list, chunk_size: int, chunk_overlap: int) -> list[dict]:
+def chunk_pages(file_name, list_of_pages: list, chunk_size: int, chunk_overlap: int) -> list[dict]:
     results = []
     for page in list_of_pages:
         pieces = chunker(page["content"], chunk_size, chunk_overlap)
-        for piece in pieces:
-            results.append({"chunk_id": str(uuid.uuid4()), "page_number": page["page_number"], "text": piece})
+        for i, piece in enumerate(pieces):
+            name = file_name + "-" + str(page["page_number"]) + str(i)
+            results.append({"chunk_id": uuid.uuid5(uuid.NAMESPACE_DNS, name), "page_number": page["page_number"], "text": piece})
     return results

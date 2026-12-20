@@ -10,6 +10,8 @@ class Settings(BaseSettings):
     google_api_key: str
     embedding_model: str = "gemini-embedding-001"
     embedding_dimension: int = 3072
+    qdrant_url: str = "http://localhost:6333"
+    collection_name: str = "rag_chunks"
 
 
 settings = Settings()
